@@ -77,9 +77,12 @@ ON DUPLICATE KEY UPDATE
 
 -- -------------------------------------------------------------
 -- 实验专用数据库账号：只授予 course_system 的 SELECT 权限
--- 首次执行会创建；重复执行时不会覆盖已存在的密码，
--- 如需修改密码请单独执行 ALTER USER。
+--
+-- 安全约定：本脚本不写真实密码，执行前把下面的 CHANGE_ME_LOCAL_PASSWORD
+-- 替换成你自己设定的本地密码，并把同一个值写进 COURSE_DB_PASSWORD 环境变量。
+-- 首次执行会创建账号；重复执行不会覆盖已存在账号的密码，
+-- 如需改密请单独执行：
+--   ALTER USER 'course_app'@'localhost' IDENTIFIED BY '你的新密码';
 -- -------------------------------------------------------------
-CREATE USER IF NOT EXISTS 'course_app'@'localhost' IDENTIFIED BY 'CourseApp#2026';
+CREATE USER IF NOT EXISTS 'course_app'@'localhost' IDENTIFIED BY 'CHANGE_ME_LOCAL_PASSWORD';
 GRANT SELECT ON course_system.* TO 'course_app'@'localhost';
-FLUSH PRIVILEGES;

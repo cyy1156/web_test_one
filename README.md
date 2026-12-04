@@ -94,6 +94,9 @@ mysqld.exe --defaults-file=D:\Dev\mysql\my.ini
 
 ### 3.3 初始化
 
+先改密码占位符：把 `db/init.sql` 里的 `CHANGE_ME_LOCAL_PASSWORD` 换成你自己设定的
+本地密码（脚本刻意不写真实密码），记下这个值，稍后填入 `COURSE_DB_PASSWORD`。
+
 在项目根目录执行（二选一）：
 
 ```bat
@@ -142,11 +145,15 @@ DAO 只从进程环境变量读取连接信息，不在代码中硬编码：
 **Windows 命令行启动 Tomcat：**
 
 ```bat
-set COURSE_DB_URL=jdbc:mysql://localhost:3306/course_system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
-set COURSE_DB_USER=course_app
-set COURSE_DB_PASSWORD=<your-db-password>
+set "COURSE_DB_URL=jdbc:mysql://localhost:3306/course_system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"
+set "COURSE_DB_USER=course_app"
+set "COURSE_DB_PASSWORD=<your-db-password>"
 %CATALINA_HOME%\bin\startup.bat
 ```
+
+> **必须带外层引号**。`COURSE_DB_URL` 里有 `&`，cmd 会把未加引号的 `&` 当成命令分隔符，
+> 变量只被截断到 `...?useUnicode=true`，并报 `'characterEncoding' 不是内部或外部命令`。
+> 验证方式：`echo %COURSE_DB_URL%` 应完整输出含两个 `&` 的整串。
 
 **IntelliJ IDEA 启动 Tomcat：** Run/Debug Configurations → Tomcat Server → Startup/Connection →
 Environment Variables 中填入上述三个变量。修改后必须重启 Tomcat 进程。
@@ -279,6 +286,8 @@ Service 不引用 Servlet / HTTP / Session 对象。DAO 不实现登录验证或
 
 1. 密码以明文存储与比较，仅为教学简化，不适用于生产系统。
 2. 每次查询新建 JDBC 连接，未使用连接池（实验禁止使用连接池框架）；并发量很小，可满足要求。
+   连接与查询各设 5 秒超时（`DriverManager.setLoginTimeout` + `PreparedStatement.setQueryTimeout`），
+   数据库主机不可达时不会把 Tomcat 请求线程挂到 TCP 超时。
 3. 未实现注册、注销、选课、退课、管理员、验证码、分页、搜索等功能，属于实验要求之外。
 4. 会话超时无法在测试中真实等待 30 分钟，仅确认 `setMaxInactiveInterval(1800)` 已生效；
    会话失效通过清 Cookie 与重新部署模拟。

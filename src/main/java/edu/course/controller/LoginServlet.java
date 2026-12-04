@@ -76,7 +76,7 @@ public class LoginServlet extends HttpServlet {
             JsonResponse.write(response, HttpServletResponse.SC_OK, "SUCCESS", "登录成功", data);
 
         } catch (RuntimeException e) {
-            getServletContext().log("登录处理发生内部错误：" + e.getClass().getSimpleName());
+            getServletContext().log("登录处理发生内部错误", e);
             invalidateSession(request);
             JsonResponse.write(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                     "INTERNAL_ERROR", "服务器内部错误", "null");

@@ -21,6 +21,16 @@ public class CourseDao {
     private static final String ENV_DB_USER = "COURSE_DB_USER";
     private static final String ENV_DB_PASSWORD = "COURSE_DB_PASSWORD";
 
+    /**
+     * 数据库不可达时不允许无限等待：连接与查询各自最多 5 秒。
+     * 否则主机丢包时 Tomcat 请求线程会被占住到 TCP 超时（Windows 约 21 秒）。
+     */
+    private static final int TIMEOUT_SECONDS = 5;
+
+    static {
+        DriverManager.setLoginTimeout(TIMEOUT_SECONDS);
+    }
+
     private static final String SQL_FIND_STUDENT_BY_ID =
             "SELECT student_id, student_name, password "
                     + "FROM student_account WHERE student_id = ?";
@@ -42,6 +52,7 @@ public class CourseDao {
         }
         try (Connection conn = openConnection();
              PreparedStatement stmt = conn.prepareStatement(SQL_FIND_STUDENT_BY_ID)) {
+            stmt.setQueryTimeout(TIMEOUT_SECONDS);
             stmt.setString(1, studentId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (!rs.next()) {
@@ -63,16 +74,18 @@ public class CourseDao {
     public List<Course> findAllCourses() {
         List<Course> courses = new ArrayList<>();
         try (Connection conn = openConnection();
-             PreparedStatement stmt = conn.prepareStatement(SQL_FIND_ALL_COURSES);
-             ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                courses.add(new Course(
-                        rs.getString("course_id"),
-                        rs.getString("course_name"),
-                        rs.getString("teacher_name"),
-                        rs.getInt("credits"),
-                        rs.getInt("capacity"),
-                        rs.getInt("remaining")));
+             PreparedStatement stmt = conn.prepareStatement(SQL_FIND_ALL_COURSES)) {
+            stmt.setQueryTimeout(TIMEOUT_SECONDS);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    courses.add(new Course(
+                            rs.getString("course_id"),
+                            rs.getString("course_name"),
+                            rs.getString("teacher_name"),
+                            rs.getInt("credits"),
+                            rs.getInt("capacity"),
+                            rs.getInt("remaining")));
+                }
             }
         } catch (SQLException e) {
             throw new IllegalStateException("数据库访问失败：查询课程列表", e);

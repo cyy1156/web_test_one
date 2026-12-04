@@ -44,7 +44,7 @@ public class CourseServlet extends HttpServlet {
                     "SUCCESS", "查询成功", toJsonArray(courses));
 
         } catch (RuntimeException e) {
-            getServletContext().log("课程查询发生内部错误：" + e.getClass().getSimpleName());
+            getServletContext().log("课程查询发生内部错误", e);
             JsonResponse.write(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                     "INTERNAL_ERROR", "服务器内部错误", "null");
         }

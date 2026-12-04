@@ -33,6 +33,18 @@ source db/init.sql
 脚本创建 `course_app`，仅授予 `course_system.*` 的 `SELECT` 权限，
 不要求使用 root 或管理员账号运行 Web 应用。
 
+**密码不写在脚本里。** 执行前先把 `db/init.sql` 中的
+`CHANGE_ME_LOCAL_PASSWORD` 替换为你自己设定的本地密码，然后把同一个值写进
+`COURSE_DB_PASSWORD` 环境变量。若账号已存在（重复执行），`CREATE USER IF NOT EXISTS`
+不会改密，需要单独执行：
+
+```sql
+ALTER USER 'course_app'@'localhost' IDENTIFIED BY '你的新密码';
+```
+
+> 该账号只有 `SELECT` 权限，属于本机实验用途；真实部署请使用独立强口令并妥善保管，
+> 不要提交到版本库。
+
 ## 驱动 Maven 坐标
 
 ```xml
