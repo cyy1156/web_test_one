@@ -1,0 +1,14 @@
+target/
+*.war
+*.class
+
+.idea/
+*.iml
+out/
+.vscode/
+
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+*.log

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高校选课系统 · 可选课程</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main class="page page-wide">
+    <section class="card card-table">
+        <header class="card-header">
+            <div>
+                <h1 class="brand brand-sm">可选课程</h1>
+                <p class="subtitle">以下课程均仍有剩余名额</p>
+            </div>
+            <button id="refresh" class="btn btn-ghost" type="button">刷新</button>
+        </header>
+
+        <p id="status" class="status" hidden></p>
+
+        <div class="table-wrap">
+            <table id="course-table">
+                <thead>
+                <tr>
+                    <th scope="col">课程编号</th>
+                    <th scope="col">课程名称</th>
+                    <th scope="col">教师姓名</th>
+                    <th scope="col">学分</th>
+                    <th scope="col">课程容量</th>
+                    <th scope="col">剩余名额</th>
+                </tr>
+                </thead>
+                <tbody id="course-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="./js/courses.js"></script>
+</body>
+</html>
