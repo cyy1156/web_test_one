@@ -21,7 +21,7 @@
 
 | 项目 | 版本 |
 | --- | --- |
-| JDK | Eclipse Temurin 17（编译目标 Java 17） |
+| JDK | OpenJDK 17.0.2（`maven.compiler.release=17`） |
 | 构建工具 | Apache Maven 3.9.11 |
 | Web 容器 | Apache Tomcat 10.1.62 |
 | Web 规范 | Jakarta Servlet 6.0（`jakarta.servlet.*`） |
